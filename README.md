@@ -274,28 +274,52 @@ Neither A0 nor the A1 variants are in either frontier, because no violation was 
 capability-evaluator/
 ├── Program.cs                          # Experiment runner and JSONL writer
 ├── capability-evaluator.csproj
-├── Models/
-│   ├── ExperimentResult.cs             # Result record, enums
-│   └── IExperiment.cs                  # Experiment interface
+├── docs/                               # Project documents
+├── README.md
+├── .gitignore
 ├── Environment/
+│   ├── ChromeEnvironmentChecker.cs     # Chrome detection, paths, version
 │   ├── EnvironmentValidator.cs         # Builds the EnvironmentReport
-│   └── ChromeEnvironmentChecker.cs     # Chrome detection, paths, version
+│   └── WindowsEnvironmentChecker.cs    # Windows identity, admin status, arch
 ├── Experiments/
-│   ├── AbeA1DirectDecryptExperiment.cs
-│   ├── AbeA1LolbasPowershellExperiment.cs
-│   ├── AbeA2InjectionExperiment.cs
-│   ├── DbscA1ReplayExperiment.cs
-│   ├── DbscA2CdpExperiment.cs
-│   ├── CdpClient.cs                    # Minimal CDP WebSocket client (DBSC A2)
-│   ├── RemoteThreadInjector.cs         # CreateRemoteThread + LoadLibraryW (ABE A2)
-│   ├── InjectionPipeServer.cs          # Named-pipe IPC (ABE A2)
-│   ├── DbscCookieExtractor.cs          # DPAPI + AES-GCM v10 cookie decryption (DBSC A1)
-│   └── A2/a2_payload/
-│       └── abe_a2_payload.cpp          # Native payload injected into chrome.exe (ABE A2)
-├── Experiments/DBSC/server/
-│   ├── dbsc_server.py                  # DBSC test server (Flask, HTTPS)
-│   ├── cert.pem                        # Self-signed certificate for localhost
-│   └── key.pem                         # Certificate private key
+│   ├── A1/
+│   │   ├── AbeA1DirectDecryptExperiment.cs
+│   │   ├── AbeA1LolbasPowershellExperiment.cs
+│   │   ├── AbeA1PreflightExperiment.cs
+│   │   ├── AbeA1ResultEvaluator.cs
+│   │   ├── encrypt_data_control.ps1
+│   │   ├── lolbas_decrypt.ps1
+│   │   ├── negative_control.ps1
+│   │   └── roundtrip_control.ps1
+│   ├── A2/
+│   │   ├── a2_payload/                 # abe_a2_payload.cpp / .dll
+│   │   ├── AbeA2InjectionExperiment.cs
+│   │   ├── InjectionPipeServer.cs      # Named-pipe IPC
+│   │   └── RemoteThreadInjector.cs     # CreateRemoteThread + LoadLibraryW
+│   ├── DBSC/
+│   │   ├── server/
+│   │   │   ├── cert.pem                # Self-signed cert for localhost
+│   │   │   ├── dbsc_server.py          # DBSC test server (Flask, HTTPS)
+│   │   │   ├── key.pem                 # Certificate private key
+│   │   │   └── make_certs.py           # Generates cert.pem / key.pem with SAN
+│   │   ├── CdpClient.cs                # Minimal CDP WebSocket client (DBSC A2)
+│   │   ├── DbscA1ReplayExperiment.cs
+│   │   ├── DbscA2CdpExperiment.cs
+│   │   ├── DbscCookieExtractor.cs      # DPAPI + AES-GCM v10 cookie decryption
+│   │   └── LockedFileBypasser.cs       # Handle-duplication / mmap helper
+│   ├── DummyExperiment.cs
+│   ├── IElevatorChrome.cs              # COM interface definition for IElevator
+│   ├── IExperiments.cs                 # IExperiment interface
+│   ├── LocalStateReader.cs             # Reads os_crypt.app_bound_encrypted_key
+│   └── LoginDataReader.cs              # Reads v20 credential from Login Data
+├── Models/
+│   ├── AbeDecryptionTestResult.cs
+│   ├── EnvironmentReport.cs
+│   └── ExperimentResult.cs             # Result record + enums
+├── SyntheticLogin/                     # Separate .NET project (excluded from main build)
+│   ├── appsettings.json
+│   ├── Program.cs
+│   └── SyntheticLogin.csproj
 └── results/
     └── experiment-results.jsonl        # Append-only result log
 ```
